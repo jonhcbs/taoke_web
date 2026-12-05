@@ -29,7 +29,7 @@ const iconMap: Record<string, any> = {
 }
 
 const pcNav = [
-  { path: '/home', title: '首页' },
+  { path: '/', title: '首页' },
   { path: '/nine-nine', title: '9.9包邮' },
   { path: '/cates', title: '分类' },
   { path: '/brand', title: '品牌' },
@@ -41,6 +41,11 @@ const pcNav = [
 ]
 
 const activeTab = computed(() => route.path)
+
+function isNavActive(path: string) {
+  if (path === '/') return activeTab.value === '/'
+  return activeTab.value === path || activeTab.value.startsWith(`${path}/`)
+}
 
 function go(path: string, auth?: boolean) {
   if (auth && !user.isLogin) {
@@ -55,7 +60,7 @@ function go(path: string, auth?: boolean) {
   <div class="basic-layout" :class="{ mobile: isMobile }">
     <header class="app-header">
       <div class="header-inner">
-        <div class="brand" @click="router.push('/home')">
+        <div class="brand" @click="router.push('/')">
           <span class="logo">{{ site.appName.slice(0, 1) || '折' }}</span>
           <span class="name">{{ site.appName }}</span>
         </div>
@@ -64,7 +69,7 @@ function go(path: string, auth?: boolean) {
           <a
             v-for="item in pcNav"
             :key="item.path"
-            :class="{ active: activeTab.startsWith(item.path) }"
+            :class="{ active: isNavActive(item.path) }"
             @click.prevent="go(item.path)"
           >
             {{ item.title }}
@@ -109,7 +114,7 @@ function go(path: string, auth?: boolean) {
         v-for="tab in TAB_ROUTES"
         :key="tab.path"
         class="tab-item"
-        :class="{ active: activeTab.startsWith(tab.path) }"
+        :class="{ active: isNavActive(tab.path) }"
         @click="go(tab.path, (tab as any).auth)"
       >
         <component :is="iconMap[tab.icon]" class="tab-icon" />

@@ -8,7 +8,7 @@ export const BREAKPOINT = {
 } as const
 
 export const TAB_ROUTES = [
-  { path: '/home', title: '首页', icon: 'HomeOutlined' },
+  { path: '/', title: '首页', icon: 'HomeOutlined' },
   { path: '/nine-nine', title: '9.9包邮', icon: 'GiftOutlined' },
   { path: '/cates', title: '分类', icon: 'AppstoreOutlined' },
   { path: '/fav', title: '收藏', icon: 'HeartOutlined', auth: true },

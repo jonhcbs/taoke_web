@@ -4,9 +4,10 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/',
     component: () => import('@/layouts/BasicLayout.vue'),
-    redirect: '/home',
     children: [
-      { path: 'home', name: 'home', component: () => import('@/pages/home/index.vue'), meta: { title: '首页', tab: true } },
+      { path: '', name: 'home', component: () => import('@/pages/home/index.vue'), meta: { title: '首页', tab: true } },
+      // 兼容旧链接 /home → /
+      { path: 'home', redirect: '/' },
       { path: 'nine-nine', name: 'nineNine', component: () => import('@/pages/nine-nine/index.vue'), meta: { title: '9.9包邮', tab: true } },
       { path: 'cates', name: 'cates', component: () => import('@/pages/category/index.vue'), meta: { title: '分类', tab: true } },
       { path: 'cates/:cid', name: 'cateGoods', component: () => import('@/pages/category/goods.vue'), meta: { title: '分类商品' } },

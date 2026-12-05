@@ -77,7 +77,7 @@ async function submit() {
       <div class="extra">
         还没有账号？
         <a @click="router.push('/register')">去注册</a>
-        <a class="back" @click="router.push('/home')">返回首页</a>
+        <a class="back" @click="router.push('/')">返回首页</a>
       </div>
     </div>
   </div>
