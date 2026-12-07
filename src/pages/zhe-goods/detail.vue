@@ -3,11 +3,10 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useDevice } from '@/hooks/useDevice'
 import {
-  buildFallbackCouponUrl,
-  claimCouponAndOpen,
   copyTaobaoPassword,
   fetchPrivilege,
   loadZheProduct,
+  pickPrivilegeUrl,
   type ZheProductLike,
 } from '@/utils/zhe-coupon'
 import { toastError } from '@/utils/message'
@@ -86,17 +85,24 @@ async function onCoupon() {
   if (!product.value) return
   claiming.value = true
   try {
-    const url =
-      privilege.value?.couponClickUrl ||
-      privilege.value?.itemUrl ||
-      privilege.value?.shortUrl ||
-      buildFallbackCouponUrl(product.value)
-    if (url) {
-      const { openExternal } = await import('@/utils/format')
-      openExternal(String(url))
-    } else {
-      await claimCouponAndOpen(product.value)
+    let url = pickPrivilegeUrl(privilege.value)
+    // 无转链结果时再拉一次；仍失败则提示，绝不跳裸链
+    if (!url) {
+      try {
+        privilege.value = await fetchPrivilege(product.value)
+        linkError.value = ''
+        url = pickPrivilegeUrl(privilege.value)
+      } catch (e: any) {
+        linkError.value = e?.message || '转链失败'
+        privilege.value = null
+      }
     }
+    if (!url) {
+      toastError('转链失败，请稍后再试')
+      return
+    }
+    const { openExternal } = await import('@/utils/format')
+    openExternal(url)
   } finally {
     claiming.value = false
   }
@@ -233,7 +239,7 @@ async function onCopy() {
   padding-bottom: 24px;
 
   &.mobile {
-    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    padding-bottom: calc(64px + 56px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -484,14 +490,15 @@ async function onCopy() {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
-  z-index: 50;
+  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  z-index: 120;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  padding: 8px 16px calc(12px + env(safe-area-inset-bottom));
+  padding: 8px 16px;
   background: #fff;
   border-top: 1px solid #f0f0f0;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
 }
 
 @media (max-width: 899px) {

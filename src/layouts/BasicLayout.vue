@@ -41,6 +41,7 @@ const pcNav = [
 ]
 
 const activeTab = computed(() => route.path)
+const showTabbar = computed(() => isMobile.value && !route.meta.hideTabbar)
 
 function isNavActive(path: string) {
   if (path === '/') return activeTab.value === '/'
@@ -103,13 +104,13 @@ function go(path: string, auth?: boolean) {
       </div>
     </header>
 
-    <main class="app-main" :class="{ 'with-tabbar': isMobile }">
+    <main class="app-main" :class="{ 'with-tabbar': showTabbar }">
       <div class="page-container">
         <router-view />
       </div>
     </main>
 
-    <nav v-if="isMobile" class="mobile-tabbar">
+    <nav v-if="showTabbar" class="mobile-tabbar">
       <button
         v-for="tab in TAB_ROUTES"
         :key="tab.path"

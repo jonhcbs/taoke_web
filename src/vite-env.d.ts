@@ -1,5 +1,19 @@
 /// <reference types="vite/client" />
 
+import 'vue-router'
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    title?: string
+    tab?: boolean
+    auth?: boolean
+    blank?: boolean
+    hidden?: boolean
+    /** 商品详情等自带底栏时隐藏主导航 Tab */
+    hideTabbar?: boolean
+  }
+}
+
 interface ImportMetaEnv {
   readonly VITE_API_BASE: string
   readonly VITE_APP_TITLE: string

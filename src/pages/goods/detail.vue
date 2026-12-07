@@ -123,13 +123,28 @@ function formatDate(v?: string) {
 }
 
 async function onCoupon() {
-  const url = privilege.value?.couponClickUrl || privilege.value?.itemUrl || privilege.value?.shortUrl
-  if (!url) {
-    toastError('优惠券链接未加载，请稍后再试')
-    return
-  }
   claiming.value = true
   try {
+    let url =
+      privilege.value?.couponClickUrl || privilege.value?.itemUrl || privilege.value?.shortUrl || ''
+    // 无转链时再请求一次；禁止用商品 couponLink / itemLink 裸链兜底（防丢佣）
+    if (!url && product.value?.goodsId) {
+      try {
+        const { getPrivilegeLink } = await import('@/api/dtk')
+        privilege.value = await getPrivilegeLink({ goodsId: product.value.goodsId })
+        url =
+          privilege.value?.couponClickUrl ||
+          privilege.value?.itemUrl ||
+          privilege.value?.shortUrl ||
+          ''
+      } catch {
+        /* 下面统一提示 */
+      }
+    }
+    if (!url) {
+      toastError('网络异常，请稍后再试')
+      return
+    }
     openExternal(String(url))
   } finally {
     claiming.value = false
@@ -137,13 +152,22 @@ async function onCoupon() {
 }
 
 async function onCopyTpwd() {
-  const pwd = privilege.value?.longTpwd || privilege.value?.tpwd
-  if (!pwd) {
-    toastError('口令未加载，请稍后再试')
-    return
-  }
   copying.value = true
   try {
+    let pwd = privilege.value?.longTpwd || privilege.value?.tpwd || ''
+    if (!pwd && product.value?.goodsId) {
+      try {
+        const { getPrivilegeLink } = await import('@/api/dtk')
+        privilege.value = await getPrivilegeLink({ goodsId: product.value.goodsId })
+        pwd = privilege.value?.longTpwd || privilege.value?.tpwd || ''
+      } catch {
+        /* 下面统一提示 */
+      }
+    }
+    if (!pwd) {
+      toastError('口令获取失败，请稍后再试')
+      return
+    }
     await copyText(String(pwd))
     toastSuccess('复制成功,打开淘宝APP领取优惠券')
   } finally {
@@ -330,7 +354,8 @@ async function fav() {
   padding-bottom: 24px;
 
   &.mobile {
-    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    /* 操作栏 + 底部 Tab，避免内容被挡住 */
+    padding-bottom: calc(64px + 56px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -676,15 +701,17 @@ async function fav() {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
-  z-index: 50;
+  /* 抬到底部 Tab 上方，避免挡住「立即领券 / 复制口令」，同时保留 9.9包邮 等导航 */
+  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  z-index: 120;
   display: grid;
   grid-template-columns: 56px 1fr 1fr;
   gap: 10px;
   align-items: center;
-  padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+  padding: 8px 12px;
   background: #fff;
   border-top: 1px solid #f0f0f0;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
 }
 
 .icon-btn {

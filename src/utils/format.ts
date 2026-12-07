@@ -18,14 +18,40 @@ export function splitImages(imgs?: string): string[] {
     .filter(Boolean)
 }
 
+/** 是否更像 App/小程序内嵌 WebView（这类环境 window.open 经常被吞、点了没反应） */
+function isEmbeddedWebView(ua: string) {
+  return (
+    ua.includes('micromessenger') ||
+    ua.includes('webview') ||
+    ua.includes('; wv)') ||
+    ua.includes('flutter') ||
+    ua.includes('uni-app') ||
+    ua.includes('html5plus') ||
+    // iOS WKWebView：有 AppleWebKit 但通常没有独立 Safari 的 Version/xxx Safari 特征
+    (/iphone|ipad|ipod/.test(ua) && /applewebkit/.test(ua) && !/safari/.test(ua)) ||
+    (/iphone|ipad|ipod/.test(ua) && /applewebkit/.test(ua) && !/version\//.test(ua))
+  )
+}
+
+/**
+ * 打开外部领券/商品链接。
+ * Safari 直开会成功；App WebView 里 window.open('_blank') 常无回调也无跳转，需同页跳或兜底。
+ */
 export function openExternal(url?: string) {
   if (!url) return
   const ua = navigator.userAgent.toLowerCase()
-  const isWechat = ua.includes('micromessenger')
-  if (isWechat) {
-    window.location.href = url
-  } else {
-    window.open(url, '_blank', 'noopener,noreferrer')
+  const useSameWindow =
+    isEmbeddedWebView(ua) || /mobile|android|iphone|ipad|ipod/.test(ua)
+
+  if (useSameWindow) {
+    window.location.assign(url)
+    return
+  }
+
+  const win = window.open(url, '_blank', 'noopener,noreferrer')
+  // 被系统/容器拦截时返回 null，再兜底同页跳
+  if (win == null) {
+    window.location.assign(url)
   }
 }
 
