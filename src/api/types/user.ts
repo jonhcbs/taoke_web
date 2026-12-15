@@ -37,5 +37,8 @@ export interface EmailRegisterParams {
 export interface SiteConfig {
   appName?: string
   logo?: string
+  icpDomain?: string
+  copyrightText?: string
+  analyticsScript?: string
   [key: string]: unknown
 }

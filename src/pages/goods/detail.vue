@@ -325,7 +325,7 @@ async function fav() {
     <!-- 猜你喜欢 -->
     <section v-if="similar.length" class="block">
       <div class="block-title">猜你喜欢</div>
-      <div class="similar-grid" :style="{ gridTemplateColumns: `repeat(${Math.min(goodsColumns, 4)}, 1fr)` }">
+      <div class="similar-grid" :style="{ gridTemplateColumns: `repeat(${goodsColumns}, 1fr)` }">
         <GoodsCard v-for="item in similar" :key="item.goodsId" :item="item" />
       </div>
     </section>

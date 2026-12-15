@@ -63,11 +63,10 @@ function onClick(item: ZheCarouselBanner) {
 
 <template>
   <div class="carousel-wrap">
-    <a-skeleton v-if="loading && !slides.length" active :paragraph="false" style="height: 160px" />
+    <a-skeleton v-if="loading && !slides.length" active :paragraph="false" class="carousel-skeleton" />
     <a-carousel v-else-if="slides.length" autoplay :dots="true" effect="scrollx">
       <div v-for="(item, idx) in slides" :key="item.code || idx" class="slide" @click="onClick(item)">
-        <img :src="item.pic" :alt="item.name || 'banner'" loading="lazy" />
-        <div v-if="item.name" class="caption">{{ item.name }}</div>
+        <img :src="item.pic" :alt="item.name || 'banner'" />
       </div>
     </a-carousel>
     <div v-else class="empty-banner">精选好物，每日上新</div>
@@ -78,67 +77,42 @@ function onClick(item: ZheCarouselBanner) {
 .carousel-wrap {
   border-radius: 12px;
   overflow: hidden;
-  background: #fff;
-  aspect-ratio: 2.53 / 1;
+  background: #f3f7ff;
+  width: 100%;
 }
 
 .slide {
-  position: relative;
-  width: 100%;
-  height: 100%;
   cursor: pointer;
   outline: none;
 
   img {
     width: 100%;
-    height: 100%;
-    min-height: 140px;
-    object-fit: cover;
+    height: auto;
+    aspect-ratio: 640 / 300;
+    object-fit: contain;
+    object-position: center;
     display: block;
+    background: #f3f7ff;
   }
 }
 
-.caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 8px 12px;
-  font-size: 13px;
-  color: #fff;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.45));
-}
-
-:deep(.slick-slide) {
-  height: auto;
-
-  > div {
-    height: 100%;
-  }
-}
-
-:deep(.slick-list),
-:deep(.slick-track) {
-  height: 100%;
-}
-
-.carousel-wrap :deep(.ant-carousel),
-.carousel-wrap :deep(.slick-slider) {
-  height: 100%;
+.carousel-skeleton,
+.empty-banner {
+  aspect-ratio: 640 / 300;
 }
 
 .empty-banner {
-  height: 100%;
-  min-height: 140px;
   display: grid;
   place-items: center;
   color: #8c8c8c;
   background: linear-gradient(120deg, #e6f4ff, #fff7e6);
 }
 
-@media (min-width: 768px) {
-  .carousel-wrap {
-    min-height: 220px;
+:deep(.slick-slide) {
+  height: auto;
+
+  > div {
+    height: auto;
   }
 }
 </style>

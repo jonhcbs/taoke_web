@@ -31,8 +31,10 @@ watch(activeCid, () => refresh())
 
 <template>
   <div class="home-page">
-    <IndexCarousel />
-    <div class="section"><GridMenu /></div>
+    <div class="home-hero">
+      <IndexCarousel />
+      <GridMenu layout="panel" />
+    </div>
 
     <div class="section tabs-wrap">
       <a-tabs v-model:activeKey="activeCid" :tab-bar-gutter="12">
@@ -48,8 +50,32 @@ watch(activeCid, () => refresh())
 </template>
 
 <style scoped lang="scss">
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .section {
   margin-top: 12px;
+}
+
+@media (min-width: 1200px) {
+  .home-hero {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .home-hero > :first-child {
+    flex: 0 1 auto;
+    width: min(760px, 62%);
+    max-width: 62%;
+  }
+
+  .home-hero > :last-child {
+    flex: 1 1 auto;
+    min-width: 280px;
+  }
 }
 
 .tabs-wrap {

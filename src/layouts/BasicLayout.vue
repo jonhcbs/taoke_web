@@ -42,6 +42,14 @@ const pcNav = [
 
 const activeTab = computed(() => route.path)
 const showTabbar = computed(() => isMobile.value && !route.meta.hideTabbar)
+const icpDomain = computed(() => String(site.config.icpDomain || '').trim())
+const copyrightText = computed(() => String(site.config.copyrightText || '').trim())
+const showFooter = computed(() => !!(icpDomain.value || copyrightText.value))
+
+function beianHref(value: string) {
+  if (/^https?:\/\//i.test(value)) return value
+  return 'https://beian.miit.gov.cn/'
+}
 
 function isNavActive(path: string) {
   if (path === '/') return activeTab.value === '/'
@@ -108,6 +116,16 @@ function go(path: string, auth?: boolean) {
       <div class="page-container">
         <router-view />
       </div>
+      <footer v-if="showFooter" class="site-footer">
+        <a
+          v-if="icpDomain"
+          class="footer-link"
+          :href="beianHref(icpDomain)"
+          target="_blank"
+          rel="noopener noreferrer"
+        >{{ icpDomain }}</a>
+        <span v-if="copyrightText">{{ copyrightText }}</span>
+      </footer>
     </main>
 
     <nav v-if="showTabbar" class="mobile-tabbar">
@@ -128,6 +146,8 @@ function go(path: string, auth?: boolean) {
 <style scoped lang="scss">
 .basic-layout {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: linear-gradient(180deg, #f5f8ff 0%, #f7f7f7 220px, #f5f5f5 100%);
 }
 
@@ -211,10 +231,35 @@ function go(path: string, auth?: boolean) {
 }
 
 .app-main {
-  min-height: calc(100vh - 56px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 
   &.with-tabbar {
     padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+}
+
+.site-footer {
+  margin-top: auto;
+  padding: 20px 16px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: #8c8c8c;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.footer-link {
+  color: #8c8c8c;
+
+  &:hover {
+    color: #1677ff;
   }
 }
 

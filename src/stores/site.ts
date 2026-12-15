@@ -4,6 +4,7 @@ import { getSiteConfig } from '@/api/public'
 import { getZheAppKey, getZheConfig } from '@/api/zhe'
 import type { SiteConfig } from '@/api/types'
 import { APP_TITLE } from '@/constants'
+import { applyAnalyticsScript } from '@/utils/analytics'
 
 export const useSiteStore = defineStore('site', () => {
   const config = ref<SiteConfig>({})
@@ -16,9 +17,11 @@ export const useSiteStore = defineStore('site', () => {
     try {
       const data = await getSiteConfig()
       config.value = data || {}
+      applyAnalyticsScript(config.value.analyticsScript)
       // 品牌名以前端配置为准（折扣网），避免被后台旧站名覆盖
       appName.value = APP_TITLE
     } catch {
+      applyAnalyticsScript('')
       appName.value = APP_TITLE
     }
   }
