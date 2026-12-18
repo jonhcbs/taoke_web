@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://tao.nbbao.com"><img alt="Live Demo" src="https://img.shields.io/badge/🌐%20Live%20Demo-tao.nbbao.com-1677ff?style=for-the-badge" /></a>
+  <a href="https://www.lingsky.com"><img alt="Live Demo" src="https://img.shields.io/badge/🌐%20Live%20Demo-www.lingsky.com-1677ff?style=for-the-badge" /></a>
 </p>
 
 ---
@@ -35,7 +35,7 @@ A **consumer-facing web mall** for **affiliate / coupon shopping**:
 
 | | |
 |---|---|
-| 🖥️ Live site | [https://tao.nbbao.com](https://tao.nbbao.com) |
+| 🖥️ Live site | [https://www.lingsky.com](https://www.lingsky.com) |
 | 📱 Dual layout | Mobile bottom tabs + PC top navigation |
 | 🔌 API | Private HTTPS API (Spring Boot / Kotlin; not publicly listed) |
 | 🎛️ Admin | Separate `taoke_server_admin` project (URL not publicly listed) |
@@ -46,7 +46,7 @@ A **consumer-facing web mall** for **affiliate / coupon shopping**:
 
 | Surface | URL | Notes |
 |---|---|---|
-| Storefront | [https://tao.nbbao.com](https://tao.nbbao.com) | Home feed, carousel, grid entries |
+| Storefront | [https://www.lingsky.com](https://www.lingsky.com) | Home feed, carousel, grid entries |
 
 > Try Chrome / Edge / mobile Safari / WeChat in-app browser. Resize the window to verify PC ↔ mobile layout switching.
 
@@ -211,7 +211,7 @@ npm run typecheck
 ## 📦 Deployment
 
 1. `npm run build` → `dist/`
-2. Deploy `dist` to Nginx / Baota static hosting (e.g. `tao.nbbao.com`)
+2. Deploy `dist` to Nginx / Baota static hosting (e.g. `www.lingsky.com`)
 3. SPA fallback:
 
 ```nginx
@@ -260,5 +260,5 @@ Private / internal use. Do not redistribute without permission.
   Built with Vue 3 · Assisted by
   <a href="https://github.com/cursoragent">Cursor Agent</a>
   · Demo:
-  <a href="https://tao.nbbao.com">https://tao.nbbao.com</a>
+  <a href="https://www.lingsky.com">https://www.lingsky.com</a>
 </p>

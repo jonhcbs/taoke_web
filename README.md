@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://tao.nbbao.com"><img alt="Online Demo" src="https://img.shields.io/badge/🌐%20在线演示-tao.nbbao.com-1677ff?style=for-the-badge" /></a>
+  <a href="https://www.lingsky.com"><img alt="Online Demo" src="https://img.shields.io/badge/🌐%20在线演示-www.lingsky.com-1677ff?style=for-the-badge" /></a>
 </p>
 
 ---
@@ -35,7 +35,7 @@
 
 | 项 | 说明 |
 |---|---|
-| 🖥️ 在线地址 | [https://tao.nbbao.com](https://tao.nbbao.com) |
+| 🖥️ 在线地址 | [https://www.lingsky.com](https://www.lingsky.com) |
 | 📱 双端支持 | 手机端底部 Tab + PC 顶栏导航，断点自适应 |
 | 🔌 后端 API | 自有 HTTPS API（Spring Boot / Kotlin，地址不对外公开） |
 | 🎛️ 管理后台 | 独立工程 `taoke_server_admin`（非本仓库，地址不对外公开） |
@@ -46,7 +46,7 @@
 
 | 端 | 地址 | 说明 |
 |---|---|---|
-| 商城首页 | [https://tao.nbbao.com](https://tao.nbbao.com) | 推荐商品、轮播、宫格入口 |
+| 商城首页 | [https://www.lingsky.com](https://www.lingsky.com) | 推荐商品、轮播、宫格入口 |
 
 > 建议用 Chrome / Edge / 手机 Safari / 微信内置浏览器访问；可直接缩小窗口验证 PC ↔ 手机布局切换。
 
@@ -218,7 +218,7 @@ npm run typecheck  # Vue / TS 类型检查
 ## 📦 部署说明
 
 1. `npm run build` 生成 `dist/`
-2. 将 `dist` 部署到 Nginx / 宝塔静态站点（如 `tao.nbbao.com`）
+2. 将 `dist` 部署到 Nginx / 宝塔静态站点（如 `www.lingsky.com`）
 3. SPA 伪静态示例：
 
 ```nginx
@@ -268,7 +268,7 @@ Private / Internal use. 未开源授权前请勿公开分发。
   Made with Vue 3 · Assisted by
   <a href="https://github.com/cursoragent">Cursor Agent</a>
   · Demo:
-  <a href="https://tao.nbbao.com">https://tao.nbbao.com</a>
+  <a href="https://www.lingsky.com">https://www.lingsky.com</a>
 </p>
 
 
